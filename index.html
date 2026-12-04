@@ -1,170 +1,597 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>By Putri Nailah</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putri's Movie Diary</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #fff7fa;
-      color: #503b45;
-    }
+:root {
+  --bg: #101113;
+  --panel: #191a1e;
+  --card: #202126;
+  --text: #f5f1ed;
+  --muted: #96939b;
+  --red: #e85b69;
+  --gold: #e8bd72;
+}
 
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      color: #bd7895;
-    }
+html { scroll-behavior: smooth; }
 
-    nav a {
-      text-decoration: none;
-      color: #765765;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
 
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 30px 20px;
-    }
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292a2e;
+  background: #141518;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    .tag {
-      background: #f8e3ed;
-      color: #ad6c89;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--red);
+}
 
-    h1 {
-      font-size: clamp(42px, 8vw, 76px);
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 13px;
+}
 
-    h1 span {
-      color: #cf8eaa;
-      font-family: Georgia, serif;
-      font-style: italic;
-    }
+nav a:hover { color: var(--red); }
 
-    .description {
-      max-width: 480px;
-      line-height: 1.8;
-      color: #806c76;
-      margin-bottom: 30px;
-    }
+.hero {
+  min-height: 390px;
+  padding: 90px 8%;
+  background:
+    linear-gradient(90deg, #101113 15%, rgba(16,17,19,.85) 60%, rgba(16,17,19,.4)),
+    linear-gradient(135deg, #493039, #191b29, #24201e);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-    .button {
-      background: #c987a3;
-      color: white;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 30px;
-      transition: 0.3s;
-    }
+.eyebrow {
+  color: var(--red);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
 
-    .button:hover {
-      background: #a96683;
-      transform: translateY(-3px);
-    }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.1;
+  max-width: 700px;
+}
 
-    .about {
-      background: white;
-      padding: 70px 20px;
-      text-align: center;
-    }
+.hero h1 em {
+  color: var(--red);
+  font-weight: 500;
+}
 
-    .about h2 {
-      font-size: 30px;
-      margin-bottom: 20px;
-      color: #bd7895;
-    }
+.hero p {
+  color: #c0bac0;
+  margin-top: 20px;
+  max-width: 500px;
+  line-height: 1.8;
+  font-size: 14px;
+}
 
-    .about p {
-      max-width: 550px;
-      margin: auto;
-      line-height: 1.9;
-      color: #806c76;
-    }
+.stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 35px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      font-size: 13px;
-      color: #a88b99;
-    }
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: white;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
-  </style>
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+main { padding: 65px 7%; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input, select, textarea {
+  background: var(--panel);
+  border: 1px solid #36373d;
+  border-radius: 8px;
+  color: white;
+  padding: 12px 14px;
+  font-family: inherit;
+}
+
+input { flex: 1; min-width: 180px; }
+select { min-width: 140px; }
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--red);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 27px 19px;
+}
+
+.movie { min-width: 0; }
+
+.poster {
+  height: 245px;
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: end;
+  padding: 17px;
+  background: linear-gradient(145deg, #654052, #1d202b);
+  box-shadow: 0 8px 22px #0007;
+  transition: .3s;
+}
+
+.poster:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px #0009;
+}
+
+.poster::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 38px;
+  color: #ffffff66;
+}
+
+.poster::after {
+  content: "CINEMA  •  FILM JOURNAL";
+  position: absolute;
+  top: 18px;
+  left: 15px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #ffffffaa;
+}
+
+.poster-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  line-height: 1.08;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 12px #0009;
+}
+
+.poster small {
+  display: block;
+  font: 9px 'DM Sans', sans-serif;
+  letter-spacing: 2px;
+  margin-top: 12px;
+  color: #ffffffbb;
+}
+
+.p1 { background: linear-gradient(145deg,#e1a45f,#753b4d 60%,#241e30); }
+.p2 { background: linear-gradient(145deg,#9e526e,#30263e 60%,#171a29); }
+.p3 { background: linear-gradient(145deg,#9c6a4e,#3b303d 60%,#171c2b); }
+.p4 { background: linear-gradient(145deg,#a85e4e,#463348 60%,#1a1d29); }
+.p5 { background: linear-gradient(145deg,#749eae,#384b60 60%,#1a1d29); }
+.p6 { background: linear-gradient(145deg,#d49b64,#6b4251 60%,#22202d); }
+.p7 { background: linear-gradient(145deg,#7b6b91,#3c354d 60%,#171923); }
+.p8 { background: linear-gradient(145deg,#3e7b91,#183b55 60%,#101a2a); }
+.p9 { background: linear-gradient(145deg,#9c8650,#493b36 60%,#171923); }
+.p10 { background: linear-gradient(145deg,#8a4650,#392d42 60%,#171923); }
+.p11 { background: linear-gradient(145deg,#617e9a,#34465b 60%,#171923); }
+.p12 { background: linear-gradient(145deg,#8c657e,#40344d 60%,#171923); }
+
+.movie-info { padding-top: 12px; }
+
+.movie-info h3 {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.genre {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rating {
+  display: flex;
+  gap: 4px;
+  margin: 9px 0;
+}
+
+.star {
+  border: none;
+  background: none;
+  color: #55545b;
+  font-size: 19px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.star.active { color: var(--gold); }
+
+.rating-label {
+  color: var(--gold);
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+.movie-actions {
+  display: flex;
+  gap: 7px;
+  margin: 9px 0;
+}
+
+.small-btn {
+  border: 1px solid #46464d;
+  color: #ddd;
+  background: #222329;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.small-btn:hover, .small-btn.saved {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.review {
+  width: 100%;
+  min-height: 65px;
+  font-size: 11px;
+  resize: vertical;
+  margin-top: 7px;
+}
+
+.save-review {
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px;
+  background: #343037;
+  color: #eee;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.save-review:hover { background: #6b394d; }
+
+.saved-review {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #c9b7c0;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.watch-section {
+  margin-top: 85px;
+  padding-top: 45px;
+  border-top: 1px solid #34343a;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 25px 0;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #292a2e;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer span { color: var(--red); }
+
+@media(max-width:600px) {
+  nav { padding: 0 5%; }
+  nav a { margin-left: 10px; font-size: 11px; }
+  .hero { padding: 65px 6%; }
+  main { padding: 45px 5%; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 12px; }
+  .poster { height: 220px; }
+  .stats { gap: 22px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">by.putrinailah ♡</div>
+<nav>
+  <div class="logo">putri's diary.</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#collection">FILMS</a>
+    <a href="#watchlist">WATCHLIST</a>
+  </div>
+</nav>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+<section class="hero" id="home">
+  <div class="eyebrow">A PERSONAL FILM JOURNAL</div>
+  <h1>Every film tells<br>a <em>story.</em></h1>
+  <p>
+    Welcome to my little corner of cinema.
+    A collection of stories I love, worlds I get lost in,
+    and films that stay with me long after the credits roll.
+  </p>
 
-  <section class="hero" id="home">
-    <div class="tag">✿ A little space of mine ✿</div>
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalFilms">12</strong>
+      <span>Films collected</span>
+    </div>
+    <div class="stat">
+      <strong id="totalRated">0</strong>
+      <span>Films rated</span>
+    </div>
+    <div class="stat">
+      <strong id="totalWatch">0</strong>
+      <span>Watchlist</span>
+    </div>
+  </div>
+</section>
 
-    <h1>Hello,<br>I'm <span>Putri Nailah.</span></h1>
+<main>
+  <section id="collection">
+    <div class="section-heading">
+      <div>
+        <h2>My Movie Collection</h2>
+        <p>Films that have a little place in my heart.</p>
+      </div>
+    </div>
 
-    <p class="description">
-      Welcome to my little corner of the internet.
-      A place to share stories, creativity,
-      memories, and little things about me.
-    </p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search a movie...">
+      <select id="genre">
+        <option value="All">All genres</option>
+        <option value="Rom-Com">Rom-Com</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+      </select>
+    </div>
 
-    <a href="#about" class="button">
-      Explore My Space ♡
-    </a>
+    <div class="grid" id="movies"></div>
   </section>
 
-  <section class="about" id="about">
-    <h2>A Little About Me</h2>
-
-    <p>
-      Hi! I'm Putri Nailah.
-      This is my little digital space where
-      I can express myself, explore new ideas,
-      and create something meaningful.
-      Thank you for stopping by!
+  <section class="watch-section" id="watchlist">
+    <div class="section-heading">
+      <div>
+        <h2>My Watchlist ♡</h2>
+        <p>Movies I want to revisit or keep on my list.</p>
+      </div>
+    </div>
+    <div class="grid" id="watchMovies"></div>
+    <p class="empty" id="emptyWatch">
+      Your watchlist is waiting for its first movie.
     </p>
   </section>
+</main>
 
-  <footer>
-    Made with ♡ by Putri Nailah · 2026
-  </footer>
+<footer>
+  <p>Made with <span>♥</span> and a love for cinema.</p>
+  <p>PUTRI'S MOVIE DIARY · EST. 2026</p>
+</footer>
+
+<script>
+const films = [
+  {id:1,title:"How to Lose a Guy in 10 Days",genre:"Rom-Com",year:2003,art:"p1"},
+  {id:2,title:"10 Things I Hate About You",genre:"Rom-Com",year:1999,art:"p2"},
+  {id:3,title:"Love Actually",genre:"Rom-Com",year:2003,art:"p3"},
+  {id:4,title:"Crazy, Stupid, Love.",genre:"Rom-Com",year:2011,art:"p4"},
+  {id:5,title:"Freaky Friday",genre:"Rom-Com",year:2003,art:"p5"},
+  {id:6,title:"50 First Dates",genre:"Rom-Com",year:2004,art:"p6"},
+  {id:7,title:"Eternity",genre:"Rom-Com",year:2025,art:"p7"},
+  {id:8,title:"Avatar",genre:"Sci-Fi",year:2009,art:"p8"},
+  {id:9,title:"Dune",genre:"Sci-Fi",year:2021,art:"p9"},
+  {id:10,title:"The Hunger Games",genre:"Sci-Fi",year:2012,art:"p10"},
+  {id:11,title:"The Maze Runner",genre:"Sci-Fi",year:2014,art:"p11"},
+  {id:12,title:"Divergent",genre:"Sci-Fi",year:2014,art:"p12"}
+];
+
+const load = key => {
+  try { return JSON.parse(localStorage.getItem(key)) || {}; }
+  catch { return {}; }
+};
+
+let ratings = load("putri-ratings");
+let reviews = load("putri-reviews");
+let watchlist = load("putri-watchlist");
+
+function save(key,data) {
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function poster(film) {
+  return `
+    <div class="poster ${film.art}">
+      <div class="poster-title">
+        ${film.title}
+        <small>${film.year} · ${film.genre.toUpperCase()}</small>
+      </div>
+    </div>`;
+}
+
+function renderMovie(film) {
+  const rating = ratings[film.id] || 0;
+  const review = reviews[film.id] || "";
+  const saved = !!watchlist[film.id];
+
+  return `
+    <article class="movie">
+      ${poster(film)}
+      <div class="movie-info">
+        <h3>${film.title}</h3>
+        <div class="genre">${film.genre} · ${film.year}</div>
+
+        <div class="rating">
+          ${[1,2,3,4,5].map(n=>`
+            <button class="star ${n<=rating?'active':''}"
+              data-rate="${n}" data-id="${film.id}"
+              aria-label="Rate ${n} stars">★</button>
+          `).join("")}
+          <span class="rating-label">${rating ? rating+"/5" : "Not rated"}</span>
+        </div>
+
+        <div class="movie-actions">
+          <button class="small-btn ${saved?'saved':''}"
+            data-watch="${film.id}">
+            ${saved?'♥ Saved':'＋ Watchlist'}
+          </button>
+        </div>
+
+        <textarea class="review" data-review="${film.id}"
+          placeholder="Write your review...">${escapeHTML(review)}</textarea>
+        <button class="save-review" data-save="${film.id}">
+          Save my review
+        </button>
+        ${review?`<p class="saved-review">“${escapeHTML(review)}”</p>`:""}
+      </div>
+    </article>`;
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function updateStats() {
+  document.getElementById("totalFilms").textContent = films.length;
+  document.getElementById("totalRated").textContent =
+    Object.keys(ratings).filter(k=>ratings[k]>0).length;
+  document.getElementById("totalWatch").textContent =
+    Object.keys(watchlist).filter(k=>watchlist[k]).length;
+}
+
+function render() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const genre = document.getElementById("genre").value;
+
+  const filtered = films.filter(f =>
+    f.title.toLowerCase().includes(query) &&
+    (genre==="All" || f.genre===genre)
+  );
+
+  document.getElementById("movies").innerHTML =
+    filtered.length
+      ? filtered.map(renderMovie).join("")
+      : '<p class="empty">No movies found.</p>';
+
+  const savedFilms = films.filter(f=>watchlist[f.id]);
+  document.getElementById("watchMovies").innerHTML =
+    savedFilms.map(f=>`
+      <article class="movie">
+        ${poster(f)}
+        <div class="movie-info">
+          <h3>${f.title}</h3>
+          <div class="genre">${f.genre} · ${f.year}</div>
+          <button class="small-btn saved" data-watch="${f.id}">
+            ♥ Remove from watchlist
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+  document.getElementById("emptyWatch").style.display =
+    savedFilms.length ? "none" : "block";
+
+  updateStats();
+}
+
+document.addEventListener("click",e=>{
+  const rate = e.target.closest("[data-rate]");
+  const watch = e.target.closest("[data-watch]");
+  const saveReview = e.target.closest("[data-save]");
+
+  if(rate) {
+    const id = rate.dataset.id;
+    ratings[id] = Number(rate.dataset.rate);
+    save("putri-ratings",ratings);
+    render();
+  }
+
+  if(watch) {
+    const id = watch.dataset.watch;
+    watchlist[id] = !watchlist[id];
+    save("putri-watchlist",watchlist);
+    render();
+  }
+
+  if(saveReview) {
+    const id = saveReview.dataset.save;
+    const field = document.querySelector(`[data-review="${id}"]`);
+    if(!field) return;
+    reviews[id] = field.value.trim();
+    if(!reviews[id]) delete reviews[id];
+    save("putri-reviews",reviews);
+    render();
+  }
+});
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("genre").addEventListener("change",render);
+
+render();
+</script>
 
 </body>
 </html>
